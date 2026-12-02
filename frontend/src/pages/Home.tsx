@@ -125,7 +125,7 @@ const Home = () => {
     <>
       <Navbar />
 
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
 
         <Services />
@@ -204,7 +204,7 @@ const Home = () => {
         </section>
 
         {/* WORKING PROCESS */}
-        <section className="relative z-20 bg-white">
+        <section className="relative z-20 overflow-x-clip bg-white">
           {/* Decorative accent */}
           <div className="absolute -right-24 top-20 h-64 w-64 rounded-full bg-[#DDD6FE] opacity-40 blur-3xl" />
 
