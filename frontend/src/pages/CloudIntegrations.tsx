@@ -145,9 +145,16 @@ const CloudIntegrations = () => {
                   reliable APIs and cloud services.
                 </p>
 
-                <div className="mt-8">
-                  <Button href="/contact">
-                    Discuss Your Integration
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button href="/get-a-quote">
+                    Get a Quote
+                    <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </Button>
+
+                  <Button href="/work" variant="secondary">
+                    View Our Work
                     <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
                       →
                     </span>
@@ -155,17 +162,13 @@ const CloudIntegrations = () => {
                 </div>
               </div>
 
-              {/* FLOATING IMAGE */}
+              {/* IMAGE */}
               <div className="relative flex items-center justify-center lg:justify-end">
-                {/* Background accent */}
-                <div className="absolute h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
-
-                {/* Floating card */}
-                <div className="group relative flex aspect-[5/4] w-full max-w-[520px] items-center justify-center overflow-hidden rounded-[28px] border border-white/80 bg-white/60 p-5 shadow-[0_30px_70px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_35px_80px_rgba(37,99,235,0.20)]">
+                <div className="group w-full max-w-[520px] overflow-hidden rounded-2xl">
                   <img
                     src="/images/services/cloud_and_integrations.png"
-                    alt="Cloud computing, APIs and connected business systems"
-                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    alt="Cloud deployment and system integrations"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
               </div>
@@ -177,20 +180,79 @@ const CloudIntegrations = () => {
         <section className="bg-white">
           <div className="mx-auto max-w-[1400px] px-8 py-20 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-              <div>
+              <div className="self-start lg:sticky lg:top-28">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
                   WHAT WE DO
                 </p>
 
                 <h2 className="mt-4 max-w-md text-2xl font-semibold leading-tight tracking-tight text-ink lg:text-3xl">
-                  Infrastructure and integrations that keep systems connected.
+                  Infrastructure and integrations that
+                  <span className="text-brand"> keep systems connected.</span>
                 </h2>
 
-                <p className="mt-5 max-w-md text-sm leading-6 text-muted">
+                <div className="mt-7 flex items-center gap-2">
+                  <div className="h-1 w-12 rounded-full bg-brand" />
+                  <div className="h-1 w-5 rounded-full bg-accent" />
+                </div>
+
+                <p className="mt-6 max-w-md text-sm leading-7 text-muted">
                   We connect applications, cloud environments, payment
                   providers, communication tools, and external services into
-                  reliable business workflows.
+                  reliable business workflows, helping your systems work
+                  together seamlessly.
                 </p>
+
+                <div className="mt-10 rounded-2xl border border-border bg-[#F8FAFC] p-6">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-accent">
+                    CONNECTING YOUR BUSINESS
+                  </p>
+
+                  <div className="mt-5 space-y-5">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-xs font-bold text-brand">
+                        01
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Reliable Cloud Deployment
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Deploy applications in cloud environments built around
+                          your needs.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-xs font-bold text-accent">
+                        02
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Seamless System Integration
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Connect applications, APIs, and third-party services.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-xs font-bold text-cyan-600">
+                        03
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Connected Business Operations
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Bring business tools and workflows together through
+                          integrations.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -280,27 +342,33 @@ const CloudIntegrations = () => {
 
         {/* CTA */}
         <section className="bg-[#EEF4FF]">
-          <div className="mx-auto max-w-[1400px] px-8 py-20 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-8 py-16 lg:px-12">
             <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white lg:px-12 lg:py-14">
               <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
 
-              <div className="relative">
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
-                  NEED YOUR SYSTEMS CONNECTED?
-                </p>
+              <div className="relative grid gap-8 md:grid-cols-[1.5fr_0.5fr] md:items-center">
+                {/* LEFT */}
+                <div>
+                  <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
+                    LET'S CONNECT YOUR SYSTEMS
+                  </p>
 
-                <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight lg:text-4xl">
-                  Let&apos;s make your technology work together.
-                </h2>
+                  <h2 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight lg:text-3xl">
+                    Make Your Technology
+                    <span className="text-brand"> Work Together.</span>
+                  </h2>
 
-                <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
-                  Tell us what systems or services you need to connect, and
-                  we&apos;ll explore the right integration approach.
-                </p>
+                  <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
+                    Tell us what systems or services you need to connect, and
+                    we'll explore the right integration approach for your
+                    business.
+                  </p>
+                </div>
 
-                <div className="mt-7">
+                {/* RIGHT */}
+                <div className="md:flex md:justify-end">
                   <Button href="/contact">
-                    Get a Quote
+                    Start a Conversation
                     <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
                       →
                     </span>

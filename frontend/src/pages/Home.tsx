@@ -24,7 +24,6 @@ import {
   MdAutoAwesome,
   MdTableChart,
 } from "react-icons/md";
-import { MdPhone, MdEmail } from "react-icons/md";
 
 const processSteps = [
   {
@@ -378,7 +377,7 @@ const Home = () => {
         {/* CONTACT */}
         <section className="border-t border-border bg-white">
           <div className="mx-auto max-w-[1400px] px-8 py-16 lg:px-12">
-            <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+            <div className="grid gap-8 md:grid-cols-[1.5fr_0.5fr] md:items-center">
               {/* LEFT */}
               <div>
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
@@ -394,109 +393,17 @@ const Home = () => {
                   Have a project, business challenge, or idea in mind? Tell us
                   what you need and let's explore the right technology solution.
                 </p>
-
-                <div className="mt-7">
-                  <Button href="/contact">
-                    Start a Conversation
-                    <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
-                      →
-                    </span>
-                  </Button>
-                </div>
               </div>
 
               {/* RIGHT */}
-              <div className="border-l border-border pl-6 md:pl-8">
-                <p className="text-[10px] font-semibold tracking-[0.18em] text-muted">
-                  GET IN TOUCH
-                </p>
-
-                <div className="mt-5 space-y-5">
-                  {/* EMAIL */}
-                  <div className="flex items-start gap-3">
-                    <MdEmail className="mt-0.5 text-lg text-brand" />
-
-                    <div>
-                      <p className="text-[10px] font-medium tracking-wide text-subtle">
-                        EMAIL
-                      </p>
-
-                      <a
-                        href="mailto:vixittechnologies@gmail.com"
-                        className="mt-1 block text-sm font-medium text-ink transition-colors hover:text-brand"
-                      >
-                        vixittechnologies@gmail.com
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* PHONE */}
-                  <div className="flex items-start gap-3">
-                    <MdPhone className="mt-0.5 text-lg text-brand" />
-
-                    <div>
-                      <p className="text-[10px] font-medium tracking-wide text-subtle">
-                        PHONE
-                      </p>
-
-                      <a
-                        href="tel:+91XXXXXXXXXX"
-                        className="mt-1 block text-sm font-medium text-ink transition-colors hover:text-brand"
-                      >
-                        +91 XXXXX XXXXX
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* RESPONSE */}
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 h-2 w-2 rounded-full bg-accent" />
-
-                    <div>
-                      <p className="text-[10px] font-medium tracking-wide text-subtle">
-                        RESPONSE
-                      </p>
-
-                      <p className="mt-1 text-sm text-muted">
-                        We'll get back to you to understand your requirements.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+              <div className="md:flex md:justify-end">
+                <Button href="/contact">
+                  Start a Conversation
+                  <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
+                    →
+                  </span>
+                </Button>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="relative overflow-hidden bg-[#EEF4FF]">
-          <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#C4B5FD] opacity-40 blur-3xl" />
-          <div className="absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-[#93C5FD] opacity-40 blur-3xl" />
-
-          <div className="relative mx-auto max-w-[1400px] px-8 py-16 lg:px-12">
-            <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-xl">
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
-                  HAVE A PROJECT IN MIND?
-                </p>
-
-                <h2 className="mt-4 text-2xl font-semibold tracking-tight text-ink lg:text-3xl">
-                  Let&apos;s build something
-                  <span className="text-brand"> useful.</span>
-                </h2>
-
-                <p className="mt-3 text-sm leading-6 text-muted">
-                  Tell us what you need and let&apos;s explore the right
-                  technology solution for your business.
-                </p>
-              </div>
-
-              <Button href="/contact">
-                <span>Start a Project</span>
-                <span className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-              </Button>
             </div>
           </div>
         </section>

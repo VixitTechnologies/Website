@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { useState } from "react";
+import { Lightbulb, Users, Code2, TrendingUp, Sparkles } from "lucide-react";
 
 const About = () => {
   const reasons = [
@@ -70,28 +72,174 @@ const About = () => {
     },
   ];
 
+  const [activeConcept, setActiveConcept] = useState("Innovation");
+
+  const concepts = {
+    Innovation: {
+      description: "Turning fresh ideas into practical digital solutions.",
+      icon: Lightbulb,
+    },
+    Collaboration: {
+      description: "Working closely with businesses to understand their needs.",
+      icon: Users,
+    },
+    Technology: {
+      description: "Using the right technologies to solve real problems.",
+      icon: Code2,
+    },
+    Growth: {
+      description:
+        "Building scalable solutions that evolve with your business.",
+      icon: TrendingUp,
+    },
+  };
+
+  const ActiveIcon = concepts[activeConcept as keyof typeof concepts].icon;
+
   return (
     <>
       <Navbar />
 
       <main>
         {/* HERO */}
-        <section className="border-b border-border bg-[#F1F5FF]">
-          <div className="mx-auto max-w-[1400px] px-8 py-16 lg:px-12 lg:py-20">
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
-              ABOUT VIXIT
-            </p>
+        <section className="overflow-hidden border-b border-border bg-[#F1F5FF]">
+          <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-8 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:px-12 lg:py-20">
+            {/* LEFT CONTENT */}
+            <div>
+              <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
+                ABOUT VIXIT
+              </p>
 
-            <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-ink lg:text-5xl">
-              Building Practical Technology
-              <span className="text-brand"> for Growing Businesses.</span>
-            </h1>
+              <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-ink lg:text-5xl">
+                Building Practical Technology
+                <span className="text-brand"> for Growing Businesses.</span>
+              </h1>
 
-            <p className="mt-6 max-w-2xl text-sm leading-7 text-muted lg:text-base">
-              Vixit Technologies helps businesses turn ideas, processes, and
-              challenges into practical digital solutions across web, software,
-              data, automation, and cloud.
-            </p>
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-muted lg:text-base">
+                Vixit Technologies helps businesses turn ideas, processes, and
+                challenges into practical digital solutions across web,
+                software, data, automation, and cloud.
+              </p>
+            </div>
+
+            {/* RIGHT VISUAL */}
+            <div className="relative flex items-center justify-center lg:justify-end">
+              <div className="absolute h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
+
+              <div className="relative w-full max-w-[520px] overflow-hidden rounded-3xl border border-border bg-white p-8 shadow-[0_25px_60px_rgba(15,23,42,0.08)]">
+                {/* TOP */}
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
+                      OUR IDENTITY
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold text-ink">
+                      Technology with Purpose.
+                    </h3>
+                  </div>
+
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                    <Sparkles size={21} />
+                  </div>
+                </div>
+
+                {/* CENTER */}
+                <div className="relative mt-10 flex items-center justify-center">
+                  <div className="absolute h-48 w-48 animate-[spin_30s_linear_infinite] rounded-full border border-dashed border-brand/20" />
+                  <div className="absolute h-36 w-36 rounded-full border border-brand/10" />
+
+                  {/* ACTIVE CONCEPT */}
+                  <div className="relative z-10 flex h-32 w-32 flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-brand to-accent px-2 text-center text-white shadow-xl shadow-brand/20 transition-all duration-300">
+                    <ActiveIcon size={27} />
+                    <span className="mt-2 text-xs font-semibold">
+                      {activeConcept}
+                    </span>
+                    <span className="mt-1 text-[9px] text-white/80">
+                      VIXIT TECHNOLOGIES
+                    </span>
+                  </div>
+
+                  {/* CLICKABLE CONCEPTS */}
+                  {(
+                    [
+                      {
+                        title: "Innovation",
+                        icon: Lightbulb,
+                        position: "left-[8%] top-[5%]",
+                      },
+                      {
+                        title: "Collaboration",
+                        icon: Users,
+                        position: "right-[8%] top-[5%]",
+                      },
+                      {
+                        title: "Technology",
+                        icon: Code2,
+                        position: "left-[12%] bottom-[2%]",
+                      },
+                      {
+                        title: "Growth",
+                        icon: TrendingUp,
+                        position: "right-[12%] bottom-[2%]",
+                      },
+                    ] as const
+                  ).map((item) => {
+                    const Icon = item.icon;
+
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        onClick={() => setActiveConcept(item.title)}
+                        aria-label={`Show ${item.title}`}
+                        aria-pressed={activeConcept === item.title}
+                        className={`absolute ${item.position} flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                          activeConcept === item.title
+                            ? "border-brand bg-brand text-white shadow-lg shadow-brand/20"
+                            : "border-border bg-white text-brand shadow-md"
+                        }`}
+                      >
+                        <Icon size={21} />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-5 min-h-[48px] text-center">
+                  <p className="text-sm font-semibold text-ink">
+                    {activeConcept}
+                  </p>
+                  <p className="mx-auto mt-1 max-w-xs text-xs leading-5 text-muted">
+                    {
+                      concepts[activeConcept as keyof typeof concepts]
+                        .description
+                    }
+                  </p>
+                </div>
+
+                {/* BOTTOM */}
+                <div className="mt-10 grid grid-cols-2 gap-3">
+                  {[
+                    { title: "Innovation", subtitle: "Ideas into solutions" },
+                    { title: "Collaboration", subtitle: "Working together" },
+                    { title: "Technology", subtitle: "Building with purpose" },
+                    { title: "Growth", subtitle: "Creating lasting value" },
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-xl bg-slate-50 p-3"
+                    >
+                      <p className="text-xs font-semibold text-ink">
+                        {item.title}
+                      </p>
+                      <p className="mt-1 text-[10px] text-muted">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -255,30 +403,37 @@ const About = () => {
         {/* CTA */}
         <section className="bg-[#EEF4FF]">
           <div className="mx-auto max-w-[1400px] px-8 py-16 lg:px-12">
-            <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white lg:px-12">
+            <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white lg:px-12 lg:py-14">
               <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
 
-              <div className="relative">
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
-                  LET'S WORK TOGETHER
-                </p>
+              <div className="relative grid gap-8 md:grid-cols-[1.5fr_0.5fr] md:items-center">
+                {/* LEFT */}
+                <div>
+                  <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
+                    LET&apos;S WORK TOGETHER
+                  </p>
 
-                <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight lg:text-4xl">
-                  Have a business challenge
-                  <span className="text-[#93C5FD]"> to solve?</span>
-                </h2>
+                  <h2 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight lg:text-3xl">
+                    Have a business challenge
+                    <span className="text-[#93C5FD]"> to solve?</span>
+                  </h2>
 
-                <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
-                  Tell us what you're building and let's explore the right
-                  technology solution for your business.
-                </p>
+                  <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
+                    Tell us what you&apos;re building and let&apos;s explore the
+                    right technology solution for your business.
+                  </p>
+                </div>
 
-                <div className="mt-7">
+                {/* RIGHT */}
+                <div className="md:flex md:justify-end">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-medium text-ink transition-all duration-300 hover:bg-accent hover:text-white hover:shadow-lg"
+                    className="group inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-medium text-ink transition-all duration-300 hover:bg-accent hover:text-white hover:shadow-lg"
                   >
-                    Start a Conversation →
+                    Start a Conversation
+                    <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
                   </Link>
                 </div>
               </div>

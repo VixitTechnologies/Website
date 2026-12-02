@@ -120,9 +120,16 @@ const Automation = () => {
                   operational efficiency.
                 </p>
 
-                <div className="mt-8">
-                  <Button href="/contact">
-                    Discuss Your Workflow
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button href="/get-a-quote">
+                    Get a Quote
+                    <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </Button>
+
+                  <Button href="/work" variant="secondary">
+                    View Our Work
                     <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
                       →
                     </span>
@@ -130,17 +137,13 @@ const Automation = () => {
                 </div>
               </div>
 
-              {/* FLOATING IMAGE */}
+              {/* IMAGE */}
               <div className="relative flex items-center justify-center lg:justify-end">
-                {/* Background accent */}
-                <div className="absolute h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
-
-                {/* Floating card */}
-                <div className="group relative flex aspect-[5/4] w-full max-w-[520px] items-center justify-center overflow-hidden rounded-[28px] border border-white/80 bg-white/60 p-5 shadow-[0_30px_70px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_35px_80px_rgba(124,58,237,0.20)]">
+                <div className="group w-full max-w-[520px] overflow-hidden rounded-2xl">
                   <img
                     src="/images/services/automation.png"
-                    alt="Business process automation and workflow automation"
-                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    alt="Business process automation"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
               </div>
@@ -151,21 +154,84 @@ const Automation = () => {
         {/* Solutions */}
         <section className="bg-white">
           <div className="mx-auto max-w-[1400px] px-8 py-20 lg:px-12">
-            <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-              <div>
+            <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+              <div className="self-start lg:sticky lg:top-28">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
                   WHAT WE AUTOMATE
                 </p>
 
                 <h2 className="mt-4 max-w-md text-2xl font-semibold leading-tight tracking-tight text-ink lg:text-3xl">
-                  Practical automation for everyday business processes.
+                  Practical automation for
+                  <span className="text-brand">
+                    {" "}
+                    everyday business processes.
+                  </span>
                 </h2>
 
-                <p className="mt-5 max-w-md text-sm leading-6 text-muted">
+                <div className="mt-7 flex items-center gap-2">
+                  <div className="h-1 w-12 rounded-full bg-brand" />
+                  <div className="h-1 w-5 rounded-full bg-accent" />
+                </div>
+
+                <p className="mt-6 max-w-md text-sm leading-7 text-muted">
                   From repetitive spreadsheet work to connected business
                   workflows, we build automation around how your teams already
-                  operate.
+                  operate, helping reduce manual effort and keep everyday
+                  processes running smoothly.
                 </p>
+
+                <div className="mt-10 rounded-2xl border border-border bg-[#F8FAFC] p-6">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-accent">
+                    MAKING WORK SIMPLER
+                  </p>
+
+                  <div className="mt-5 space-y-5">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-xs font-bold text-brand">
+                        01
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Reduce Repetitive Tasks
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Automate recurring spreadsheet, data, and document
+                          operations.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-xs font-bold text-accent">
+                        02
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Connect Business Workflows
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Link systems and simplify multi-step business
+                          processes.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-xs font-bold text-cyan-600">
+                        03
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Keep Processes Running
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Schedule recurring tasks and reduce the need for
+                          manual follow-ups.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -257,27 +323,32 @@ const Automation = () => {
 
         {/* CTA */}
         <section className="bg-[#EEF4FF]">
-          <div className="mx-auto max-w-[1400px] px-8 py-20 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-8 py-16 lg:px-12">
             <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white lg:px-12 lg:py-14">
               <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
 
-              <div className="relative">
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
-                  STILL DOING IT MANUALLY?
-                </p>
+              <div className="relative grid gap-8 md:grid-cols-[1.5fr_0.5fr] md:items-center">
+                {/* LEFT */}
+                <div>
+                  <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
+                    STILL DOING IT MANUALLY?
+                  </p>
 
-                <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight lg:text-4xl">
-                  Let&apos;s automate it.
-                </h2>
+                  <h2 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight lg:text-3xl">
+                    Let&apos;s Automate
+                    <span className="text-brand"> What Matters.</span>
+                  </h2>
 
-                <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
-                  Tell us about the repetitive process slowing your team down,
-                  and we&apos;ll explore how it can be automated.
-                </p>
+                  <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
+                    Tell us about the repetitive process slowing your team down,
+                    and we&apos;ll explore how it can be automated.
+                  </p>
+                </div>
 
-                <div className="mt-7">
+                {/* RIGHT */}
+                <div className="md:flex md:justify-end">
                   <Button href="/contact">
-                    Get a Quote
+                    Start a Conversation
                     <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
                       →
                     </span>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import type { SyntheticEvent } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 import type { CSSProperties } from "react";
@@ -8,9 +9,38 @@ import Footer from "../components/Footer";
 import { MdPhone, MdEmail } from "react-icons/md";
 
 const Contact = () => {
-  const [selectedService, setSelectedService] = useState("");
-  const [otherService, setOtherService] = useState("");
   const [phone, setPhone] = useState("");
+  const formRef = useRef<HTMLDivElement>(null);
+  const [submissionStatus, setSubmissionStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
+
+  const handleSubmit = async (e: SyntheticEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    setSubmissionStatus("sending");
+
+    try {
+      const response = await fetch("https://formspree.io/f/xrpqaebw", {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        form.reset();
+        setPhone("");
+        setSubmissionStatus("success");
+      } else {
+        setSubmissionStatus("error");
+      }
+    } catch {
+      setSubmissionStatus("error");
+    }
+  };
 
   const inputStyles =
     "mt-2 w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-ink outline-none transition-all duration-200 placeholder:text-subtle focus:border-brand focus:ring-2 focus:ring-brand/10";
@@ -28,14 +58,13 @@ const Contact = () => {
             </p>
 
             <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-ink lg:text-5xl">
-              Tell Us What
-              <span className="text-brand"> You&apos;re Building.</span>
+              Let's Start
+              <span className="text-brand"> a Conversation.</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-sm leading-7 text-muted lg:text-base">
-              Have a project, business problem, or idea in mind? Tell us a
-              little about it and we&apos;ll get back to you to understand how
-              we can help.
+              Have a question, an early idea, or a business challenge? Tell us
+              what's on your mind. Our team is happy to help.
             </p>
           </div>
         </section>
@@ -51,15 +80,15 @@ const Contact = () => {
                 </p>
 
                 <h2 className="mt-4 max-w-md text-2xl font-semibold tracking-tight text-ink lg:text-3xl">
-                  Let&apos;s understand your requirements.
+                  We're here to listen and help.
                 </h2>
 
                 <div className="mt-6 h-1 w-12 rounded-full bg-brand" />
 
                 <p className="mt-6 max-w-sm text-sm leading-7 text-muted">
-                  Have an early idea, a business challenge, or need guidance?
-                  Start a conversation with us. We&apos;ll help you explore
-                  possible solutions and understand your requirements.
+                  Whether you're exploring an idea, looking for guidance, or
+                  simply have a question, reach out to us. Let's talk about how
+                  we can help.
                 </p>
 
                 <div className="mt-10 space-y-4">
@@ -91,10 +120,10 @@ const Contact = () => {
                       </p>
 
                       <a
-                        href="tel:+91XXXXXXXXXX"
+                        href="tel:+918920319138"
                         className="mt-2 block text-sm font-medium text-ink transition-colors hover:text-brand"
                       >
-                        +91 XXXXX XXXXX
+                        +91 89203 19138
                       </a>
                     </div>
                   </div>
@@ -117,186 +146,160 @@ const Contact = () => {
               </div>
 
               {/* FORM */}
-              <form className="rounded-3xl border border-border bg-surface p-6 shadow-sm lg:col-span-2 lg:p-8">
-                <div className="grid gap-6 md:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="text-xs font-medium text-ink"
-                    >
-                      Name
-                    </label>
-
-                    <input
-                      id="name"
-                      type="text"
-                      placeholder="Your name"
-                      className={inputStyles}
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="company"
-                      className="text-xs font-medium text-ink"
-                    >
-                      Company
-                    </label>
-
-                    <input
-                      id="company"
-                      type="text"
-                      placeholder="Company name"
-                      className={inputStyles}
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-6 grid gap-6 md:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="text-xs font-medium text-ink"
-                    >
-                      Email
-                    </label>
-
-                    <input
-                      id="email"
-                      type="email"
-                      placeholder="you@company.com"
-                      className={inputStyles}
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className="text-xs font-medium text-ink"
-                    >
-                      Phone
-                    </label>
-
-                    <PhoneInput
-                      defaultCountry="in"
-                      preferredCountries={["in", "us", "gb", "ae"]}
-                      value={phone}
-                      onChange={setPhone}
-                      name="phone"
-                      placeholder="Phone number"
-                      className="mt-2 w-full"
-                      style={
-                        {
-                          width: "100%",
-                          "--react-international-phone-height": "46px",
-                          "--react-international-phone-border-radius": "12px",
-                          "--react-international-phone-border-color": "#e2e8f0",
-                          "--react-international-phone-font-size": "14px",
-                        } as CSSProperties
-                      }
-                      inputClassName="!w-full !text-sm !text-ink"
-                    />
-                  </div>
-                </div>
-
-                {/* SERVICE REQUIRED */}
-                <div className="mt-6">
-                  <label
-                    htmlFor="service"
-                    className="text-xs font-medium text-ink"
+              <div ref={formRef} className="lg:col-span-2">
+                {submissionStatus === "success" ? (
+                  <div
+                    className="flex min-h-[450px] flex-col justify-center rounded-3xl border border-border bg-surface p-8 shadow-sm lg:p-10"
+                    role="status"
+                    aria-live="polite"
                   >
-                    Service Required
-                  </label>
+                    <h2 className="text-2xl font-semibold text-ink">
+                      Message sent successfully!
+                    </h2>
 
-                  <select
-                    id="service"
-                    value={selectedService}
-                    onChange={(e) => {
-                      setSelectedService(e.target.value);
-                      setOtherService("");
-                    }}
-                    className={inputStyles}
+                    <p className="mt-3 text-sm leading-7 text-muted">
+                      Thank you for reaching out to Vixit Technologies. We've
+                      received your message and will get back to you soon.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmissionStatus("idle");
+                        setPhone("");
+
+                        formRef.current?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "center",
+                        });
+                      }}
+                      className="mt-6 rounded-full bg-brand px-6 py-3 text-sm font-medium text-white transition-all hover:bg-accent"
+                    >
+                      Send another message →
+                    </button>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={handleSubmit}
+                    className="rounded-3xl border border-border bg-surface p-6 shadow-sm lg:p-8"
                   >
-                    <option value="" disabled>
-                      Select a service
-                    </option>
-                    <option>Web Development</option>
-                    <option>Custom Software</option>
-                    <option>Data & BI</option>
-                    <option>Automation</option>
-                    <option>Cloud & Integrations</option>
-                    <option>Support & Maintenance</option>
-                    <option>Others</option>
-                  </select>
-
-                  {selectedService === "Others" && (
-                    <div className="mt-4">
+                    {/* NAME */}
+                    <div>
                       <label
-                        htmlFor="otherService"
+                        htmlFor="name"
                         className="text-xs font-medium text-ink"
                       >
-                        Please specify your requirement
+                        Name
                       </label>
 
                       <input
-                        id="otherService"
+                        id="name"
+                        name="name"
                         type="text"
-                        value={otherService}
-                        onChange={(e) => setOtherService(e.target.value)}
-                        placeholder="Tell us what service you need"
+                        required
+                        placeholder="Your name"
                         className={inputStyles}
                       />
                     </div>
-                  )}
-                </div>
 
-                {/* TIMELINE */}
-                <div className="mt-6">
-                  <label
-                    htmlFor="timeline"
-                    className="text-xs font-medium text-ink"
-                  >
-                    Timeline
-                  </label>
+                    {/* EMAIL + PHONE */}
+                    <div className="mt-6 grid gap-6 md:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="text-xs font-medium text-ink"
+                        >
+                          Email
+                        </label>
 
-                  <select id="timeline" defaultValue="" className={inputStyles}>
-                    <option value="" disabled>
-                      When do you want to start?
-                    </option>
-                    <option>Immediately</option>
-                    <option>Within 1 month</option>
-                    <option>1–3 months</option>
-                    <option>3+ months</option>
-                    <option>Just exploring</option>
-                  </select>
-                </div>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required
+                          placeholder="you@company.com"
+                          className={inputStyles}
+                        />
+                      </div>
 
-                {/* PROJECT DESCRIPTION */}
-                <div className="mt-6">
-                  <label
-                    htmlFor="message"
-                    className="text-xs font-medium text-ink"
-                  >
-                    Project Description
-                  </label>
+                      <div>
+                        <label
+                          htmlFor="phone"
+                          className="text-xs font-medium text-ink"
+                        >
+                          Phone
+                        </label>
 
-                  <textarea
-                    id="message"
-                    rows={6}
-                    placeholder="Tell us about your project, requirements, or business challenge..."
-                    className={`${inputStyles} resize-none`}
-                  />
-                </div>
+                        <PhoneInput
+                          defaultCountry="in"
+                          preferredCountries={["in", "us", "gb", "ae"]}
+                          value={phone}
+                          onChange={setPhone}
+                          name="phone"
+                          placeholder="Phone number"
+                          className="mt-2 w-full"
+                          style={
+                            {
+                              width: "100%",
+                              "--react-international-phone-height": "46px",
+                              "--react-international-phone-border-radius":
+                                "12px",
+                              "--react-international-phone-border-color":
+                                "#e2e8f0",
+                              "--react-international-phone-font-size": "14px",
+                            } as CSSProperties
+                          }
+                          inputClassName="!w-full !text-sm !text-ink"
+                        />
+                      </div>
+                    </div>
 
-                <div className="mt-7">
-                  <button
-                    type="submit"
-                    className="rounded-full bg-brand px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-accent hover:shadow-lg"
-                  >
-                    Send Enquiry →
-                  </button>
-                </div>
-              </form>
+                    {/* MESSAGE */}
+                    <div className="mt-6">
+                      <label
+                        htmlFor="message"
+                        className="text-xs font-medium text-ink"
+                      >
+                        Your Message
+                      </label>
+
+                      <textarea
+                        id="message"
+                        name="message"
+                        rows={6}
+                        required
+                        placeholder="Tell us what's on your mind. How can we help you?"
+                        className={`${inputStyles} resize-none`}
+                      />
+                    </div>
+
+                    {/* SUBMIT */}
+                    <div className="mt-7">
+                      <button
+                        type="submit"
+                        disabled={submissionStatus === "sending"}
+                        className="rounded-full bg-brand px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-accent hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {submissionStatus === "sending"
+                          ? "Sending..."
+                          : "Send Message →"}
+                      </button>
+                    </div>
+
+                    {/* ERROR */}
+                    {submissionStatus === "error" && (
+                      <div
+                        role="alert"
+                        className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4"
+                      >
+                        <p className="text-sm text-red-600">
+                          Something went wrong. Please try again.
+                        </p>
+                      </div>
+                    )}
+                  </form>
+                )}
+              </div>
             </div>
           </div>
         </section>

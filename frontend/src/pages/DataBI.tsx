@@ -175,17 +175,13 @@ const DataBI = () => {
                 </div>
               </div>
 
-              {/* FLOATING IMAGE */}
+              {/* IMAGE */}
               <div className="relative flex items-center justify-center lg:justify-end">
-                {/* Background accent */}
-                <div className="absolute h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
-
-                {/* Floating card */}
-                <div className="group relative flex aspect-[5/4] w-full max-w-[520px] items-center justify-center overflow-hidden rounded-[28px] border border-white/80 bg-white/60 p-5 shadow-[0_30px_70px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_35px_80px_rgba(37,99,235,0.20)]">
+                <div className="group w-full max-w-[520px] overflow-hidden rounded-2xl">
                   <img
                     src="/images/services/data_and_bi.png"
-                    alt="Data analytics, business intelligence and dashboards"
-                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    alt="Business data analytics, reporting, and BI dashboards"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
               </div>
@@ -198,7 +194,7 @@ const DataBI = () => {
           <div className="mx-auto max-w-[1400px] px-8 py-20 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
               {/* LEFT */}
-              <div>
+              <div className="lg:sticky lg:top-28">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
                   WHAT WE DO
                 </p>
@@ -220,6 +216,58 @@ const DataBI = () => {
                   We help businesses organize, transform, and visualize their
                   data so important information is easier to understand and use.
                 </p>
+
+                {/* ADDITIONAL INFORMATION */}
+                <div className="mt-10 rounded-2xl border border-border bg-[#F8FAFC] p-6">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-accent">
+                    TURNING DATA INTO VALUE
+                  </p>
+
+                  <div className="mt-5 space-y-5">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                        <MdStorage size={17} />
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Organize Data
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Bring business information together in a structured
+                          way.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                        <MdTransform size={17} />
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Transform Information
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Clean and prepare data for meaningful analysis.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-600">
+                        <MdBarChart size={17} />
+                      </span>
+                      <div>
+                        <h3 className="text-xs font-semibold text-ink">
+                          Visualize Insights
+                        </h3>
+                        <p className="mt-1 text-xs leading-5 text-muted">
+                          Present useful metrics through reports and dashboards.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* RIGHT */}
@@ -336,25 +384,30 @@ const DataBI = () => {
         {/* CTA */}
         <section className="bg-[#EEF4FF]">
           <div className="mx-auto max-w-[1400px] px-8 py-16 lg:px-12">
-            <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white lg:px-12">
+            <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white lg:px-12 lg:py-14">
               <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
 
-              <div className="relative">
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
-                  HAVE DATA TO MAKE SENSE OF?
-                </p>
+              <div className="relative grid gap-8 md:grid-cols-[1.5fr_0.5fr] md:items-center">
+                {/* LEFT */}
+                <div>
+                  <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
+                    HAVE DATA TO MAKE SENSE OF?
+                  </p>
 
-                <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight lg:text-4xl">
-                  Let&apos;s turn your data into
-                  <span className="text-[#93C5FD]"> something useful.</span>
-                </h2>
+                  <h2 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight lg:text-3xl">
+                    Let&apos;s turn your data into
+                    <span className="text-[#93C5FD]"> something useful.</span>
+                  </h2>
 
-                <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
-                  Tell us what data challenge you&apos;re facing and let&apos;s
-                  explore the right reporting or analytics solution.
-                </p>
+                  <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
+                    Tell us what data challenge you&apos;re facing and
+                    let&apos;s explore the right reporting or analytics
+                    solution.
+                  </p>
+                </div>
 
-                <div className="mt-7">
+                {/* RIGHT */}
+                <div className="md:flex md:justify-end">
                   <Button href="/contact">
                     Start a Conversation
                     <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">

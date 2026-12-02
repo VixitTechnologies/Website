@@ -99,9 +99,16 @@ const SupportMaintenance = () => {
                   your business grows.
                 </p>
 
-                <div className="mt-8">
-                  <Button href="/contact">
-                    Get Technical Support
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Button href="/get-a-quote">
+                    Get a Quote
+                    <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </Button>
+
+                  <Button href="/work" variant="secondary">
+                    View Our Work
                     <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
                       →
                     </span>
@@ -109,17 +116,13 @@ const SupportMaintenance = () => {
                 </div>
               </div>
 
-              {/* FLOATING IMAGE */}
+              {/* IMAGE */}
               <div className="relative flex items-center justify-center lg:justify-end">
-                {/* Background accent */}
-                <div className="absolute h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
-
-                {/* Floating card */}
-                <div className="group relative flex aspect-[5/4] w-full max-w-[520px] items-center justify-center overflow-hidden rounded-[28px] border border-white/80 bg-white/60 p-5 shadow-[0_30px_70px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_35px_80px_rgba(37,99,235,0.20)]">
+                <div className="group w-full max-w-[520px] overflow-hidden rounded-2xl">
                   <img
                     src="/images/services/support_and_maintenance.png"
-                    alt="Technical support, software maintenance and system monitoring"
-                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    alt="Ongoing website and application support and maintenance"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
               </div>
@@ -131,7 +134,7 @@ const SupportMaintenance = () => {
         <section className="bg-white">
           <div className="mx-auto max-w-[1400px] px-8 py-20 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-              <div>
+              <div className="self-start lg:sticky lg:top-28">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-accent">
                   WHAT WE SUPPORT
                 </p>
@@ -140,13 +143,71 @@ const SupportMaintenance = () => {
                   Ongoing technical support when your business needs it.
                 </h2>
 
-                <p className="mt-5 max-w-md text-sm leading-6 text-muted">
+                <div className="mt-7 flex items-center gap-2">
+                  <div className="h-1 w-12 rounded-full bg-brand" />
+                  <div className="h-1 w-5 rounded-full bg-accent" />
+                </div>
+
+                <p className="mt-6 max-w-md text-sm leading-7 text-muted">
                   Technology needs attention after launch too. We help keep your
                   websites and applications stable, updated, and ready for what
-                  comes next.
+                  comes next through ongoing maintenance, troubleshooting, and
+                  technical assistance.
                 </p>
-              </div>
 
+                <div className="mt-10 rounded-2xl border border-border bg-[#F8FAFC] p-6">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-accent">
+                    HOW WE KEEP THINGS RUNNING
+                  </p>
+
+                  <div className="mt-5 space-y-5">
+                    <div className="flex gap-4">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-sm font-semibold text-brand">
+                        01
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-ink">
+                          Fix What Needs Attention
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-muted">
+                          Identify and resolve bugs, errors, and technical
+                          issues.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-sm font-semibold text-accent">
+                        02
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-ink">
+                          Keep Systems Updated
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-muted">
+                          Maintain websites, applications, and dependencies as
+                          requirements evolve.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-sm font-semibold text-cyan-600">
+                        03
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-ink">
+                          Improve Over Time
+                        </h3>
+                        <p className="mt-1 text-sm leading-6 text-muted">
+                          Support performance, reliability, and future
+                          improvements.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 {services.map((service) => (
                   <div
@@ -241,27 +302,31 @@ const SupportMaintenance = () => {
 
         {/* CTA */}
         <section className="bg-[#EEF4FF]">
-          <div className="mx-auto max-w-[1400px] px-8 py-20 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-8 py-16 lg:px-12">
             <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white lg:px-12 lg:py-14">
               <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
 
-              <div className="relative">
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
-                  NEED TECHNICAL SUPPORT?
-                </p>
+              <div className="relative grid gap-8 md:grid-cols-[1.5fr_0.5fr] md:items-center">
+                {/* LEFT */}
+                <div>
+                  <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
+                    NEED TECHNICAL SUPPORT?
+                  </p>
 
-                <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight lg:text-4xl">
-                  Keep your technology running smoothly.
-                </h2>
+                  <h2 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight lg:text-3xl">
+                    Keep your technology running smoothly.
+                  </h2>
 
-                <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
-                  Tell us what you need help with, and we&apos;ll explore the
-                  right support or maintenance approach for your system.
-                </p>
+                  <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
+                    Tell us what you need help with, and we&apos;ll explore the
+                    right support or maintenance approach for your system.
+                  </p>
+                </div>
 
-                <div className="mt-7">
+                {/* RIGHT */}
+                <div className="md:flex md:justify-end">
                   <Button href="/contact">
-                    Get a Quote
+                    Start a Conversation
                     <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
                       →
                     </span>

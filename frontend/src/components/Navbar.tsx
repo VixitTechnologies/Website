@@ -58,7 +58,7 @@ const Navbar = () => {
         {/* Logo */}
         <Link to="/" className="flex shrink-0 items-center">
           <img
-            src="images/logo.jpeg"
+            src="/images/logo.png"
             alt="Vixit Technologies"
             className="h-10 w-auto object-contain"
             onError={(e) => {

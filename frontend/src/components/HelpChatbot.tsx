@@ -6,7 +6,7 @@ type Message = {
 };
 
 const welcomeMessage: Message = {
-  text: "Hi! Welcome to Vixit Technologies. I'm here to help you with basic questions. What would you like to know?",
+  text: "Hello! Welcome. I'm here to help answer your questions. Feel free to ask about our services, solutions, technologies, or how we can help with your requirements.",
   sender: "bot",
 };
 
@@ -14,44 +14,76 @@ const faqAnswers: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["service", "services", "offer", "what do you do"],
     answer:
-      "Vixit Technologies offers web development, software development, application development and other digital solutions. Visit our Services page to explore more.",
+      "We provide digital solutions such as web development, custom software, application development, data and business intelligence, automation, cloud solutions, and technical support. Feel free to explore our Services section to learn more.",
   },
   {
-    keywords: ["technology", "technologies", "tools", "stack"],
+    keywords: ["technology", "technologies", "tools", "stack", "framework"],
     answer:
-      "We work with modern technologies and tools to build digital solutions. Please visit our Technologies section to learn more.",
+      "We use modern technologies, frameworks, and development tools to build digital solutions based on project requirements. You can explore our Technologies section to learn more.",
   },
   {
-    keywords: ["project", "portfolio", "work", "projects"],
+    keywords: ["project", "portfolio", "projects", "experience"],
     answer:
-      "We work on real-world projects and continuously expand our portfolio as we complete more projects. Visit our Work page to learn more.",
+      "Every project has different goals and requirements. You can explore our Work section to learn about the types of solutions we focus on.",
   },
   {
-    keywords: ["contact", "email", "reach", "phone"],
+    keywords: ["contact", "email", "reach", "phone", "talk", "connect"],
     answer:
-      "You can connect with our team using the Get a Quote button in the navigation. Share your requirements and our team will be happy to assist you.",
+      "We'd be happy to hear from you! Visit our Contact page or use the Get a Quote option to share your requirements with our team.",
   },
   {
-    keywords: ["quote", "price", "pricing", "cost", "budget"],
+    keywords: ["quote", "price", "pricing", "cost", "budget", "estimate"],
     answer:
-      "Project pricing depends on your requirements, features and scope. Click Get a Quote on our website to share your project details.",
+      "Project costs depend on factors such as scope, features, complexity, and requirements. Share your project details through our Get a Quote form so we can understand your needs.",
   },
   {
     keywords: ["about", "company", "vixit", "who are you"],
     answer:
-      "Vixit Technologies focuses on building digital solutions that help businesses improve their online presence and operations. Visit our About page to know more.",
+      "Vixit Technologies focuses on creating practical technology solutions that help businesses improve their digital presence, processes, and operations. Visit our About page to learn more.",
+  },
+  {
+    keywords: ["support", "maintenance", "bug", "update", "technical help"],
+    answer:
+      "We also provide ongoing technical support, website updates, bug fixes, performance improvements, and maintenance to help keep digital solutions running smoothly.",
+  },
+  {
+    keywords: ["website", "web development", "web design"],
+    answer:
+      "We help build modern, responsive websites designed around business goals, user experience, and specific project requirements.",
+  },
+  {
+    keywords: ["software", "application", "app"],
+    answer:
+      "We develop software and applications tailored to different business requirements, workflows, and operational needs.",
+  },
+  {
+    keywords: ["automation", "workflow", "process"],
+    answer:
+      "Business process automation can help reduce repetitive tasks, connect workflows, and improve operational efficiency. We explore automation solutions based on individual business needs.",
+  },
+  {
+    keywords: [
+      "cloud",
+      "integration",
+      "integrations",
+      "api",
+      "apis",
+      "third party",
+    ],
+    answer:
+      "We work with cloud solutions, APIs, and third-party integrations to help connect applications, services, and business systems.",
   },
   {
     keywords: ["hello", "hi", "hey"],
-    answer: "Hello! Welcome to Vixit Technologies. How can I help you today?",
+    answer: "Hello! Welcome. How can I help you today?",
   },
 ];
 
 const suggestedQuestions = [
-  "What services do you offer?",
-  "Which technologies do you use?",
-  "How can I get a project quote?",
-  "How can I contact you?",
+  "What services do you provide?",
+  "What technologies do you work with?",
+  "How does your project process work?",
+  "How can I discuss my requirements?",
 ];
 
 const HelpChatbot = () => {
@@ -64,7 +96,7 @@ const HelpChatbot = () => {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const greetingText = "How can I help you today?";
+  const greetingText = "Have a question? We're here to help.";
   const [typedGreeting, setTypedGreeting] = useState("");
   const [showGreeting, setShowGreeting] = useState(false);
 
@@ -135,15 +167,31 @@ const HelpChatbot = () => {
   }, [isTyping, pendingResponse]);
 
   const getBotResponse = (question: string) => {
-    const normalizedQuestion = question.toLowerCase();
+    const normalizedQuestion = question
+      .toLowerCase()
+      .replace(/[^\w\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
 
-    const matchedFaq = faqAnswers.find((faq) =>
-      faq.keywords.some((keyword) => normalizedQuestion.includes(keyword)),
-    );
+    const matchedFaq = faqAnswers
+      .map((faq) => ({
+        ...faq,
+        score: faq.keywords.reduce((total, keyword) => {
+          const normalizedKeyword = keyword.toLowerCase();
+
+          const keywordPattern = new RegExp(
+            `\\b${normalizedKeyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
+          );
+
+          return total + (keywordPattern.test(normalizedQuestion) ? 1 : 0);
+        }, 0),
+      }))
+      .filter((faq) => faq.score > 0)
+      .sort((a, b) => b.score - a.score)[0];
 
     return (
       matchedFaq?.answer ||
-      "I'm sorry, I couldn't find an answer to that question. Please use the Get a Quote button on our website to connect with our team."
+      "I'm sorry, I don't have enough information to answer that question right now. Could you try asking about our services, technologies, projects, or support? You can also contact our team for further assistance."
     );
   };
 

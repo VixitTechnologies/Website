@@ -24,7 +24,7 @@ const Footer = () => {
             {/* Social Media Links */}
             <div className="mt-6 flex items-center gap-5">
               <a
-                href="https://www.linkedin.com/in/vixit-technologies-66261b23a/"
+                href="https://www.linkedin.com/in/vixittechnologies"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -35,7 +35,7 @@ const Footer = () => {
               </a>
 
               <a
-                href="https://www.instagram.com/yourusername/"
+                href="https://www.instagram.com/vixit0316/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -153,11 +153,11 @@ const Footer = () => {
 
               {/* Phone */}
               <a
-                href="tel:+91XXXXXXXXXX"
+                href="tel:+918920319138"
                 className="flex items-start gap-2.5 transition-colors hover:text-[#60A5FA]"
               >
                 <MdPhone className="mt-0.5 shrink-0 text-base" />
-                <span>+91 XXXXX XXXXX</span>
+                <span>+91 89203 19138</span>
               </a>
 
               {/* Location */}

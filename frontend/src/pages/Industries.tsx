@@ -105,17 +105,13 @@ const Industries = () => {
               </div>
             </div>
 
-            {/* FLOATING IMAGE */}
+            {/* IMAGE */}
             <div className="relative flex items-center justify-center lg:justify-end">
-              {/* Background accent */}
-              <div className="absolute h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
-
-              {/* Floating card */}
-              <div className="group relative flex aspect-[5/4] w-full max-w-[520px] items-center justify-center overflow-hidden rounded-[28px] border border-white/80 bg-white/60 p-5 shadow-[0_30px_70px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_35px_80px_rgba(124,58,237,0.20)]">
+              <div className="group w-full max-w-[520px] overflow-hidden rounded-2xl">
                 <img
                   src="/images/services/industries.png"
-                  alt="Technology solutions across different industries"
-                  className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
+                  alt="Technology solutions for different business industries"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -306,39 +302,6 @@ const Industries = () => {
                   →
                 </span>
               </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="bg-[#EEF4FF]">
-          <div className="mx-auto max-w-[1400px] px-8 py-20 lg:px-12">
-            <div className="relative overflow-hidden rounded-3xl bg-ink px-7 py-12 text-white lg:px-12 lg:py-14">
-              <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
-
-              <div className="relative">
-                <p className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8]">
-                  WORKING ON A BUSINESS CHALLENGE?
-                </p>
-
-                <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight lg:text-4xl">
-                  Let&apos;s find the right technology for it.
-                </h2>
-
-                <p className="mt-4 max-w-xl text-sm leading-6 text-[#CBD5E1]">
-                  Tell us about your business, your challenge, or what you want
-                  to improve, and let&apos;s explore the right solution.
-                </p>
-
-                <div className="relative z-10 mt-7">
-                  <Button href="/contact">
-                    Talk to Us
-                    <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
-                      →
-                    </span>
-                  </Button>
-                </div>
-              </div>
             </div>
           </div>
         </section>
